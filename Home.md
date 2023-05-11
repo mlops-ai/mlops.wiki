@@ -10,7 +10,7 @@ An MLOPS Project is a single machine learning project that consists of multiple 
 
 Function creates a project based on the unique title.
 
-**Parameters:**
+**Arguments:**
 
 * **title:** string
 
@@ -18,9 +18,9 @@ Function creates a project based on the unique title.
 
 * **description:** string, _optional_
 
-  Description of the created project
+  Description of the created project.
 
-* **status**: status string, _optional_
+* **status**: string, _optional_
 
   Status of the created project
 
@@ -30,106 +30,210 @@ Function creates a project based on the unique title.
 
 **Returns:**
 
-* **project**:
+* **project**: dictionary
   
-  Dictionary containing JSON data of the created project
+  JSON data of the created project
 
 ### mlops.tracking.get_project
 
 Function retrieves an existing project from MLOPS App
 
-**Parameters:**
-        project_id: Id od the desired project, that will be retrieved from mlops app
+**Arguments:**
+
+* **project_id:**
+
+    Id od the desired project, that will be retrieved from mlops app
 
 **Returns:**
-        project: dictionary containing JSON data of the project
+
+* **project:** dictionary
+
+    JSON data of the project
 
 ## Experiments
 
-### create_experiment
-
-Function for getting projects from mlops server
-
-Args:
-    experiment_id: Id of the experiment, that will be retrieved from mlops app
-    project_id: Id of the project, that the experiment comes from (optional)
-
-Returns:
-    experiment: json data of the experiment
+MLOPS experiment is a machine learning experiment that can contain many iterations
 
 ### get_experiment
 
-Function for creating mlops experiments
+Function retrieves an experiment from MLOPS App
 
-Args:
-    name: Name of the created experiment
-    description: Description of the created experiment (optional)
-    project_id: Id of the project, that the experiment comes from (optional)
+**Arguments:**
 
-Returns:
-    experiment: json data of the created experiment
+* **experiment_id:** string
+
+    Id of the experiment, that will be retrieved from mlops app
+
+* **project_id:** string, _optional_
+
+    Id of the project, that the experiment comes from. By default value is the active project
+
+**Returns:**
+
+* **experiment:** dictionary
+
+    JSON data of the experiment
+
+### create_experiment
+
+Function creates a new experiment
+
+**Arguments:**
+* **name:** string
+
+    Name of the created experiment
+
+* **description:** string, _optional_
+
+    Description of the created experiment
+
+* **project_id:** string, _optional_
+
+    Id of the project, that the experiment comes from
+
+**Returns:**
+
+* **experiment:** dictionary
+
+    JSON data of the created experiment
 
 ## Iterations
 
+MLOPS Iterations contain informations of a single machine learning model run
+
 ### mlops.tracking.start_iteration
 
-Function for creating mlops iteration
+Function creates an instance of Iteration
 
-Args:
-    iteration_name: name of the created iteration
-    project_id: if passed id of the project, else active project_id from settings
-    experiment_id: if passed id of the experiment, else active experiment_id from settings
+**Arguments:**
 
-Returns:
-    Iteration.end_iteration() method output
+* **iteration_name:** string
+
+    name of the created iteration
+
+* **project_id:** string, _optional_
+
+    Id of the target project. By default value is the id of the active project
+
+* **experiment_id:** string, _optional_
+
+    Id of the target experiment. By default value is the id of the active experiment
+
+**Returns:**
+
+* **iteration** dictionary
+    JSON data of the created iteration
 
 ### iteration.log_model_name
 
-Logging model name.
+Function logs the model name in the currently running iteration.
 
-Args:
-    model_name: input model name
+**Arguments:**
+
+* **model_name:** string
+
+    Name of the model that's being tracked
 
 ### iteration.log_path_to_model
 
-Logging path to model.
+Function logs the path to model file
 
-Args:
-    path_to_model: input path to model
+**Arguments:**
+
+* **path_to_model:** string
+
+    Path to the file containing the tracked model
 
 ### iteration.log_metric
 
-Logging single metric.
+Function logs a single metric along with it's value
 
-Args:
-    metric_name: name of the logged metric
-    value: value of the logged metric
+**Arguments:**
+
+* **metric_name:** string
+
+    Name of the logged metric
+
+* **value:**
+
+    Value of the logged metric
 
 ### iteration.log_metrics
 
-Logging multiple metrics.
+Function logs multiple metrics at once
 
-Args:
-    metrics: dictionary of metrics
+**Arguments:**
+
+* **metrics**: dictionary
+
+    Dictionary containing metric: value pairs that are going to be logged
 
 ### iteration.log_parameter
 
-Logging single parameter.
+Function logs a single parameter along with it's value
 
-Args:
-    parameter_name: name of the logged parameter
-    value: value of the logged parameter
+**Arguments:**
+
+* **parameter_name:**
+
+    Name of the logged parameter
+
+* **value:**
+
+    Value of the logged parameter
 
 ### iteration.log_parameters
 
-Logging multiple parameters.
+Function logs multiple parameters at once
 
-Args:
-    parameters: dictionary of parameters
+**Arguments:**
+
+* **parameters:** dictionary
+
+    Dictionary containing parameter: value pairs that are going to be logged
 
 ### iteration.end_iteration
 
-End iteration and send data to API.
+Function ends the iteration and sends the logged data to the MLOPS App
 
-Returns:
-    iteration: json data of created iteration
+**Returns:**
+
+* **iteration:** dictionary
+
+    JSON data of created iteration
+
+## Settings
+
+Tracking module contains local settings that can specify active project and experiment
+
+### mlops.tracking.set_active_project
+
+Function sets the active project to given project id of an existing MLOPS project
+
+**Arguments:**
+
+* **project_id:** string
+
+    Id of the project, that will be set as active
+
+**Returns:**
+
+* **result:** string
+
+    Message informing about the new active project
+
+### mlops.tracking.set_active_experiment
+
+Function sets the active experiment to given experiment id of an existing MLOPS experiment
+
+**Arguments:**
+
+* **experiment_id:** string
+
+    Id of the experiment, that will be set as active
+
+**Returns:**
+
+* **result:** string
+
+    Message informing about the new active experiment
