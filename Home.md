@@ -6,7 +6,7 @@ Tracking module is used to track machine learning module during the process of t
 
 An MLOPS Project is a single machine learning project that consists of multiple experiments and models run as iterations
 
-### mlops.tracking.create_project (title, description = None, status = 'not_started', archived = False)
+### mlops.tracking.create_project
 
 Function creates a project based on the unique title.
 
