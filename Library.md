@@ -1,10 +1,10 @@
-# MLOPS Tracking Module
+# MLOps Tracking Module
 
-Tracking module is used to track machine learning module during the process of their creation, training and evaluation. It allows users to store the most important information about the model (model name, dataset, parameters etc.) and later displays the information in MLOPS App to provide insight.
+Tracking module is used to track machine learning module during the process of their creation, training and evaluation. It allows users to store the most important information about the model (model name, dataset, parameters etc.) and later displays the information in MLOps App to provide insight.
 
 ## Projects
 
-An MLOPS Project is a single machine learning project that consists of multiple experiments and models run as iterations
+An MLOps Project is a single machine learning project that consists of multiple experiments and models run as iterations
 
 ### mlops.tracking.create_project
 
@@ -36,13 +36,13 @@ Function creates a project based on the unique title.
 
 ### mlops.tracking.get_project
 
-Function retrieves an existing project from MLOPS App
+Function retrieves an existing project from MLOps App
 
 **Arguments:**
 
 * **project_id:**
 
-    Id od the desired project, that will be retrieved from mlops app
+    Id od the desired project, that will be retrieved from MLOps app
 
 **Returns:**
 
@@ -52,17 +52,17 @@ Function retrieves an existing project from MLOPS App
 
 ## Experiments
 
-MLOPS experiment is a machine learning experiment that can contain many iterations
+MLOps experiment is a machine learning experiment that can contain many iterations
 
-### get_experiment
+### mlops.tracking.get_experiment
 
-Function retrieves an experiment from MLOPS App
+Function retrieves an experiment from MLOps App
 
 **Arguments:**
 
 * **experiment_id:** string
 
-    Id of the experiment, that will be retrieved from mlops app
+    Id of the experiment, that will be retrieved from MLOps app
 
 * **project_id:** string, _optional_
 
@@ -74,7 +74,7 @@ Function retrieves an experiment from MLOPS App
 
     JSON data of the experiment
 
-### create_experiment
+### mlops.tracking.create_experiment
 
 Function creates a new experiment
 
@@ -99,7 +99,7 @@ Function creates a new experiment
 
 ## Iterations
 
-MLOPS Iterations contain informations of a single machine learning model run
+MLOps Iterations contain informations of a single machine learning model run
 
 ### mlops.tracking.start_iteration
 
@@ -194,7 +194,7 @@ Function logs multiple parameters at once
 
 ### iteration.end_iteration
 
-Function ends the iteration and sends the logged data to the MLOPS App
+Function ends the iteration and sends the logged data to the MLOps App
 
 **Returns:**
 
@@ -208,7 +208,7 @@ Tracking module contains local settings that can specify active project and expe
 
 ### mlops.tracking.set_active_project
 
-Function sets the active project to given project id of an existing MLOPS project
+Function sets the active project to given project id of an existing MLOps project
 
 **Arguments:**
 
@@ -224,7 +224,7 @@ Function sets the active project to given project id of an existing MLOPS projec
 
 ### mlops.tracking.set_active_experiment
 
-Function sets the active experiment to given experiment id of an existing MLOPS experiment
+Function sets the active experiment to given experiment id of an existing MLOps experiment
 
 **Arguments:**
 
