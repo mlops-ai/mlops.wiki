@@ -97,6 +97,26 @@ Function creates a new experiment
 
     JSON data of the created experiment
 
+### mlops.tracking.create_dataset
+
+Function creates new mlops dataset
+
+**Arguments**
+
+* **dataset_name**: name of the created dataset
+
+* **path_to_dataset**: path to dataset files
+
+* **dataset_description**: short description of the dataset displayed in the app
+
+* **tags**: tags for dataset
+
+* **version**: version of the dataset
+
+**Returns**:
+
+* **dataset**: json data of created dataset
+
 ## Iterations
 
 MLOps Iterations contain informations of a single machine learning model run
@@ -191,6 +211,16 @@ Function logs multiple parameters at once
 * **parameters:** dictionary
 
     Dictionary containing parameter: value pairs that are going to be logged
+
+### iteration.log_dataset
+
+Function logs an existing dataset with an iteration.
+
+**Arguments:**
+
+* **dataset_id:** string
+    
+    Id of an existing dataset in webapp
 
 ### iteration.end_iteration
 
