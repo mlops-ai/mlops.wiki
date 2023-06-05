@@ -449,3 +449,166 @@ Delete dataset by id
 **Returns:**
 
 * **None**
+
+<br>
+<br>
+
+## Model
+
+<br>
+
+### Project model
+
+**Attributes:**
+* **id (str)**: Project ID.
+* **title (str)**: Project title.
+* **description (str)**: Project description.
+* **status (str)**: Project status.
+* **archived (bool)**: Project archived status.
+* **created_at (datetime)**: Project creation date.
+* **updated_at (datetime)**: Project last update date.
+* **experiments (List[Experiment])**: List of experiments in the project.
+
+<br>
+
+### UpdateProject model
+
+**Attributes:**
+* **title (str)**: Project title.
+* **description (str)**: Project description.
+* **status (str)**: Project status.
+* **archived (bool)**: Project archived status.
+* **updated_at (datetime)**: Project last update date.
+
+<br>
+
+### DisplayProject model
+
+**Attributes:**
+* **id (str)**: Project ID.
+* **title (str)**: Project title.
+* **description (str)**: Project description.
+* **status (str)**: Project status.
+* **archived (bool)**: Project archived status.
+* **created_at (datetime)**: Project creation date.
+* **updated_at (datetime)**: Project last update date.
+* **experiments (List[str])**: List of experiments in the project.
+
+<br>
+
+### Experiment model
+
+**Attributes:**
+
+* **id (PydanticObjectId)**: Experiment ID.
+* **project_id (PydanticObjectId)**: Project ID.
+* **name (str)**: Experiment title.
+* **description (Optional[str])**: Experiment description.
+* **created_at (datetime)**: Experiment creation date.
+* **updated_at (Optional[datetime])**: Experiment last update date.
+* **iterations (List[Iteration])**: Experiment iterations.
+
+<br>
+
+### UpdateExperiment model
+
+**Attributes:**
+
+* **name (Optional[str])**: Experiment title.
+* **description (Optional[str])**: Experiment description.
+* **updated_at (datetime)**: Experiment last update date.
+
+<br>
+
+### Iteration model
+
+**Attributes:**
+* **id (PydanticObjectId)**: Iteration id.
+* **experiment_id (PydanticObjectId)**: Experiment id.
+* **project_id (PydanticObjectId)**: Project id.
+* **experiment_name (str)**: Experiment name.
+* **project_title (str)**: Project title.
+* **user_name (str)**: User name.
+* **iteration_name (str)**: Iteration title.
+* **created_at (datetime)**: Iteration creation date.
+* **metrics (Optional[dict])**: Iteration metrics.
+* **parameters (Optional[dict])**: Iteration parameters.
+* **path_to_model (Optional[str])**: Path to model.
+* **model_name (Optional[str])**: Model name.
+* **dataset (Optional[DatasetInIteration])**: Dataset.
+* **interactive_charts (Optional[List[InteractiveChart]])**: Interactive charts list.
+
+<br>
+
+### UpdateIteration model
+
+**Attributes:**
+* **iteration_name (str)**: Iteration title.
+
+<br>
+
+### ImageChart model
+
+**Attributes:**
+* **id (PydanticObjectId)**: Chart id.
+* **name (str)**: Chart name.
+* **image_path (str)**: Path to the dataset
+* **encoded_image (str)**: base64 encoded chart image
+
+<br>
+
+### InteractiveChart model
+
+**Attributes:**
+* **id (PydanticObjectId)**: Chart id.
+* **chart_type (str)**: Chart type.
+* **name (str)**: Logical name of chart.
+* **chart_title (str)**: Chart title.
+* **chart_subtitle (Optional[str])**: Chart subtitle.
+* **x_data(List[float])**: X data.
+* **y_data (List[float])**: Y data.
+* **y_data_names (Optional[List[str]])**: Y data names.
+* **x_label (Optional[str])**: X label.
+* **y_label (Optional[str])**: Y label.
+* **x_min (Optional[float])**: X axis minimum value.
+* **x_max (Optional[float])**: X axis maximum value.
+* **y_min (Optional[float])**: Y axis minimum value.
+* **y_max (Optional[float])**: Y axis maximum value.
+* **comparable (Optional[bool])**: Is comparable.
+
+<br>
+
+### Dataset model
+
+**Attributes:**
+* **id dataset_name (str)**: Dataset name
+* **path_to_dataset (str)**: Path to dataset
+* **dataset_description (str)**: Dataset description
+* **tags (str)**: Dataset tags
+* **archived (bool)**: Dataset status
+* **created_at (datetime)**: Date and time of dataset creation
+* **updated_at (datetime)**: Date and time of dataset update
+* **version (str)**: Dataset version
+* **linked_iterations (Dict)**: Linked iterations (key - iteration id, value - (project_id, experiment_id)
+
+<br>
+
+### DatasetInIteration model
+
+**Attributes:**
+* **id (PydanticObjectId)**: Dataset id.
+* **name (Optional[str])**: Dataset name.
+* **version (Optional[str])**: Dataset version.
+
+<br>
+
+### UpdateDataset model
+
+**Attributes:**
+* **dataset_name (str)**: Dataset name
+* **path_to_dataset (str)**: Path to dataset
+* **dataset_description (str)**: Dataset description
+* **tags (str)**: Dataset tags
+* **archived (bool)**: Dataset status
+* **version (str)**: Dataset version
+* **updated_at (datetime)**: Date and time of dataset update
