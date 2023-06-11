@@ -222,6 +222,74 @@ Function logs an existing dataset with an iteration.
     
     Id of an existing dataset in webapp
 
+### iteration.log_image_chart
+
+Function logs an image of a chart created using resources other than MLOPS
+
+**Arguments:**
+
+* **image_path:** string
+
+    path to png file containing the chart image
+
+* **name:** string
+
+    name of the chart being logged
+
+### iteration.log_chart
+
+Function loggs an interactive chart that is created using the MLOPS webapp
+
+**Arguments:**
+
+* **chart_name:** string
+
+    name of the chart being logged
+
+* **chart_type:** string
+
+    One of the chart types available in MLOPS webapp: line, scatter, bar, pie, boxplot
+
+* **x_data:** nested list of floats
+
+    Nested list conatining the data for the x axis
+
+* **y_data:** nested list of floats
+
+    Nested list conatining the data for the y axis
+
+* **y_data_names:** list of strings
+
+    List of names used in plots containing multiple y axis data lists
+
+* **x_label:** string
+
+    Label for the x axis
+
+* **y_label:** string
+
+    Label for the y axis
+
+* **x_min:** float
+
+    Minimum value of the x axis
+
+* **x_max:** float
+
+    Maximum value of the x axis
+
+* **y_min:** float
+
+    Minimum value of the y axis
+
+* **y_max:** float
+
+    Minimum value of the y axis
+
+* **comparable:** bool
+
+    Determines whether chart can be used in iteration comparasing
+
 ### iteration.end_iteration
 
 Function ends the iteration and sends the logged data to the MLOps App
