@@ -20,6 +20,20 @@ Get all projects
 
 <br>
 
+#### GET /projects/{id}
+
+Get project by id
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Project id
+
+**Returns:**
+
+* **Project**: Project with given id
+
+<br>
+
 #### POST /projects/
 
 Add new project
@@ -75,18 +89,17 @@ Get all archived projects.
 * **List[Project]**: List of all archived projects
 
 <br>
+#### GET /projects/non-archived
 
-#### GET /projects/{id}
-
-Get project by id.
+Get all non-archived projects.
 
 **Arguments:**
 
-* **id (PydanticObjectId)**: Project id
+* **None**
 
 **Returns:**
 
-* **Project**: Project with given id.
+* **List[Project]**: List of all non-archived projects
 
 <br>
 
@@ -133,7 +146,9 @@ Get project by title.
 <br>
 
 ### Experiment routers
+
 <br>
+
 #### GET /projects/{project_id}/experiments/
 
 Retrieve all experiments.
@@ -209,7 +224,7 @@ Delete experiment by id.
 
 <br>
 
-#### DELETE /projects/{project_id}/experiments/name/{name}
+#### GET /projects/{project_id}/experiments/name/{name}
 
 Retrieve experiment by name.
 
@@ -224,7 +239,7 @@ Retrieve experiment by name.
 
 <br>
 
-#### POST/projects/{project_id}/experiments/delete_iterations
+#### POST /projects/{project_id}/experiments/delete_iterations
 
 Delete iterations by ids.
 
@@ -453,6 +468,259 @@ Delete dataset by id
 <br>
 <br>
 
+
+### Monitored Model routers
+
+<br>
+
+#### GET /monitored-models/
+
+Get all monitored models.
+
+**Arguments:**
+
+* **None**
+
+**Returns:**
+
+* **List[MonitoredModel]**: List of all monitored models
+
+<br>
+
+#### GET /monitored-models/non-archived
+
+Get all non-archived monitored models
+
+**Arguments:**
+
+* **None**
+
+**Returns:**
+
+* **List[MonitoredModel]**: List of all non-archived monitored models
+
+<br>
+
+#### GET /monitored-models/archived
+
+Get all archived monitored models
+
+**Arguments:**
+
+* **None**
+
+**Returns:**
+
+* **List[MonitoredModel]**: List of all archived monitored models
+
+<br>
+
+#### GET /monitored-models/active
+
+Get all active monitored models
+
+**Arguments:**
+
+* **None**
+
+**Returns:**
+
+* **List[MonitoredModel]**: List of all active monitored models
+
+<br>
+
+#### GET /monitored-models/idle
+
+Get all idle monitored models
+
+**Arguments:**
+
+* **None**
+
+**Returns:**
+
+* **List[MonitoredModel]**: List of all idle monitored models
+
+<br>
+
+#### GET /monitored-models/name/{name}
+
+Retrieve monitored model by name
+
+**Arguments:**
+
+* **name (str)**: Monitored model name
+
+**Returns:**
+
+* **MonitoredModel**: Monitored model
+
+<br>
+
+#### GET /monitored-models/id/{id}
+
+Retrieve monitored model by id
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+
+**Returns:**
+
+* **MonitoredModel**: Monitored model
+
+<br>
+
+#### POST /monitored-models/
+
+Add new monitored model
+
+**Arguments:**
+
+* **monitored_model (MonitoredModel)**: Monitored model to add
+
+**Returns:**
+
+* **MonitoredModel**: Added monitored model
+
+<br>
+
+#### PUT /monitored-models/{id}
+
+Update monitored model
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **monitored_model (MonitoredModel)**: Monitored model to update
+
+**Returns:**
+
+* **MonitoredModel**: Updated monitored model
+
+<br>
+
+#### DELETE /monitored-models/{id}
+
+Delete monitored model
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+
+**Returns:**
+
+* **MonitoredModel**: Deleted monitored model
+
+<br>
+
+#### GET /monitored-models/{id}/ml-model-metadata
+
+Get monitored model ml model metadata
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+
+**Returns:**
+
+* **dict**: Monitored model ml model metadata
+
+<br>
+
+#### GET /monitored-models/{id}/predict
+
+Make prediction using monitored model ml model. 
+<br>
+**NOTE:** ml model needs to be complied with scikit-learn API.
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **data (list[dict]**: List of samples to make prediction on
+
+**Returns:**
+
+* **list[PredictionData]**: List of predictions data
+
+<br>
+
+#### PUT /monitored-models/{id}/predictions/{prediction_id}
+
+Set actual prediction value
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **prediction_id (str)**: Prediction id
+
+**Returns:**
+
+* **PredictionData**: Updated prediction
+
+<br>
+
+#### DELETE /monitored-models/{id}/predictions/{prediction_id}/actual
+
+Delete actual prediction value
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **prediction_id (str)**: Prediction id
+
+**Returns:**
+
+* **PredictionData**: Updated prediction
+
+<br>
+
+#### POST /monitored-models/{id}/charts
+
+Add chart to monitored model
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **chart (MonitoredModelInteractiveChart)**: Chart to add to monitored model
+
+**Returns:**
+
+* **MonitoredModelInteractiveChart**: Added chart
+
+<br>
+
+#### GET /monitored-models/{id}/charts/{charts_id}
+
+Get chart from monitored model
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **chart_id (PydanticObjectId)**: Chart id
+
+**Returns:**
+
+* **MonitoredModelInteractiveChart**: Chart
+
+<br>
+
+#### DELETE /monitored-models/{id}/charts/{charts_id}
+
+Delete chart from monitored model
+
+**Arguments:**
+
+* **id (PydanticObjectId)**: Monitored model id
+* **chart_id (PydanticObjectId)**: Chart id
+
+**Returns:**
+
+* **MonitoredModelInteractiveChart**: Deleted chart
+
+<br>
+
+
 ## Model
 
 <br>
@@ -468,6 +736,7 @@ Delete dataset by id
 * **created_at (datetime)**: Project creation date.
 * **updated_at (datetime)**: Project last update date.
 * **experiments (List[Experiment])**: List of experiments in the project.
+* **pinned (bool)**: Project pinned status.
 
 <br>
 
@@ -479,6 +748,7 @@ Delete dataset by id
 * **status (str)**: Project status.
 * **archived (bool)**: Project archived status.
 * **updated_at (datetime)**: Project last update date.
+* **pinned (bool)**: Project pinned status.
 
 <br>
 
@@ -534,9 +804,11 @@ Delete dataset by id
 * **metrics (Optional[dict])**: Iteration metrics.
 * **parameters (Optional[dict])**: Iteration parameters.
 * **path_to_model (Optional[str])**: Path to model.
-* **model_name (Optional[str])**: Model name.
 * **dataset (Optional[DatasetInIteration])**: Dataset.
 * **interactive_charts (Optional[List[InteractiveChart]])**: Interactive charts list.
+* **image_charts (Optional[List[ImageChart]])**: Image charts list.
+* **assigned_monitored_model_id (Optional[PydanticObjectId])**: Assigned monitored model id.
+* **assigned_monitored_model_name (Optional[str])**: Assigned monitored model name.
 
 <br>
 
@@ -544,6 +816,8 @@ Delete dataset by id
 
 **Attributes:**
 * **iteration_name (str)**: Iteration title.
+* **assigned_monitored_model_id (Optional[PydanticObjectId])**: Assigned monitored model id.
+* **assigned_monitored_model_name (Optional[str])**: Assigned monitored model name.
 
 <br>
 
@@ -552,8 +826,8 @@ Delete dataset by id
 **Attributes:**
 * **id (PydanticObjectId)**: Chart id.
 * **name (str)**: Chart name.
-* **image_path (str)**: Path to the dataset
-* **encoded_image (str)**: base64 encoded chart image
+* **encoded_image (str)**: base64 encoded chart image.
+* **comparable (Optional[bool])**: Is chart comparable.
 
 <br>
 
@@ -590,6 +864,7 @@ Delete dataset by id
 * **updated_at (datetime)**: Date and time of dataset update
 * **version (str)**: Dataset version
 * **linked_iterations (Dict)**: Linked iterations (key - iteration id, value - (project_id, experiment_id)
+* **pinned** (bool): Dataset pinned status
 
 <br>
 
@@ -612,3 +887,67 @@ Delete dataset by id
 * **archived (bool)**: Dataset status
 * **version (str)**: Dataset version
 * **updated_at (datetime)**: Date and time of dataset update
+* **pinned** (bool): Dataset pinned status
+
+<br>
+
+### MonitoredModel model
+
+**Attributes:**
+* **id (PydanticObjectId)**: Monitored model id.
+* **model_name (str)**: Monitored model name.
+* **model_description (str)**: Monitored model description.
+* **model_status (str)**: Monitored model status.
+* **iteration (Iteration)**: Related Iteration.
+* **pinned (bool)**: Monitored model pinned status.
+* **predictions_data (list[dict])**: Predictions data list of rows as dicts.
+* **ml_model (str)**: ML model
+* **interactive_charts (list[MonitoredModelInteractiveChart])**: Interactive charts
+* **interactive_charts_existed (set[tuple[str, Optional[str], Optional[str]]])**: Interactive charts existed pairs of columns
+* **created_at (datetime)**: Monitored model creation date.
+* **updated_at (datetime)**: Monitored model last update date.
+
+<br>
+
+### UpdateMonitoredModel model
+
+**Attributes:**
+* **model_name (str)**: Monitored model name.
+* **model_description (str)**: Monitored model description.
+* **model_status (str)**: Monitored model status.
+* **iteration (Iteration)**: Related Iteration.
+* **pinned (bool)**: Monitored model pinned status.
+* **predictions_data (list[dict])**: Predictions data list of rows as dicts.
+* **updated_at (datetime)**: Monitored model last update date.
+
+<br>
+
+### PredictionData model
+
+**Attributes:**
+* **prediction_date (datetime)**: Prediction date.
+* **input_data (dict)**: Input data.
+* **prediction (Union[float, int])**: Prediction.
+* **actual (Union[float, int])**: Actual.
+
+<br>
+
+### UpdatePredictionData model
+
+**Attributes:**
+
+* **actual (Union[float, int])**: actual prediction value.
+
+<br>
+
+### MonitoredModelInteractiveChart model
+
+**Attributes:**
+
+* **id (PydanticObjectId)**: Interactive chart id.
+* **monitored_model_id (PydanticObjectId)**: Monitored model id.
+* **chart_type (str)**: Chart type.
+* **first_column (str)**: First column name.
+* **second_column (Optional[str])**: Second column name.
+* **bin_method (Optional[str])**: Bin method.
+* **bin_number (Optional[int])**: Bin number.
