@@ -1,12 +1,14 @@
-# MLOps Tracking Module
+# mlops-library
+
+## MLOps Tracking Module
 
 Tracking module is used to track machine learning module during the process of their creation, training and evaluation. It allows users to store the most important information about the model (model name, dataset, parameters etc.) and later displays the information in MLOps App to provide insight.
 
-## Projects
+### Projects
 
 An MLOps Project is a single machine learning project that consists of multiple experiments and models run as iterations
 
-### mlops.tracking.create_project
+#### mlops.tracking.create_project
 
 Function creates a project based on the unique title.
 
@@ -34,7 +36,7 @@ Function creates a project based on the unique title.
   
   JSON data of the created project
 
-### mlops.tracking.get_project
+#### mlops.tracking.get_project
 
 Function retrieves an existing project from MLOps App
 
@@ -50,11 +52,11 @@ Function retrieves an existing project from MLOps App
 
     JSON data of the project
 
-## Experiments
+### Experiments
 
 MLOps experiment is a machine learning experiment that can contain many iterations
 
-### mlops.tracking.get_experiment
+#### mlops.tracking.get_experiment
 
 Function retrieves an experiment from MLOps App
 
@@ -74,7 +76,7 @@ Function retrieves an experiment from MLOps App
 
     JSON data of the experiment
 
-### mlops.tracking.create_experiment
+#### mlops.tracking.create_experiment
 
 Function creates a new experiment
 
@@ -97,7 +99,7 @@ Function creates a new experiment
 
     JSON data of the created experiment
 
-### mlops.tracking.create_dataset
+#### mlops.tracking.create_dataset
 
 Function creates new mlops dataset
 
@@ -117,11 +119,11 @@ Function creates new mlops dataset
 
 * **dataset**: json data of created dataset
 
-## Iterations
+### Iterations
 
 MLOps Iterations contain informations of a single machine learning model run
 
-### mlops.tracking.start_iteration
+#### mlops.tracking.start_iteration
 
 Function creates an instance of Iteration
 
@@ -139,12 +141,16 @@ Function creates an instance of Iteration
 
     Id of the target experiment. By default value is the id of the active experiment
 
+* **send_email:** bool,  _optional_
+
+    If true email will be sent to email address specified in library settings. False by default.
+
 **Returns:**
 
 * **iteration** dictionary
     JSON data of the created iteration
 
-### iteration.log_model_name
+#### iteration.log_model_name
 
 Function logs the model name in the currently running iteration.
 
@@ -154,7 +160,7 @@ Function logs the model name in the currently running iteration.
 
     Name of the model that's being tracked
 
-### iteration.log_path_to_model
+#### iteration.log_path_to_model
 
 Function logs the path to model file
 
@@ -164,7 +170,7 @@ Function logs the path to model file
 
     Path to the file containing the tracked model
 
-### iteration.log_metric
+#### iteration.log_metric
 
 Function logs a single metric along with it's value
 
@@ -178,7 +184,7 @@ Function logs a single metric along with it's value
 
     Value of the logged metric
 
-### iteration.log_metrics
+#### iteration.log_metrics
 
 Function logs multiple metrics at once
 
@@ -188,7 +194,7 @@ Function logs multiple metrics at once
 
     Dictionary containing metric: value pairs that are going to be logged
 
-### iteration.log_parameter
+#### iteration.log_parameter
 
 Function logs a single parameter along with it's value
 
@@ -202,7 +208,7 @@ Function logs a single parameter along with it's value
 
     Value of the logged parameter
 
-### iteration.log_parameters
+#### iteration.log_parameters
 
 Function logs multiple parameters at once
 
@@ -212,7 +218,7 @@ Function logs multiple parameters at once
 
     Dictionary containing parameter: value pairs that are going to be logged
 
-### iteration.log_dataset
+#### iteration.log_dataset
 
 Function logs an existing dataset with an iteration.
 
@@ -222,75 +228,7 @@ Function logs an existing dataset with an iteration.
     
     Id of an existing dataset in webapp
 
-### iteration.log_image_chart
-
-Function logs an image of a chart created using resources other than MLOPS
-
-**Arguments:**
-
-* **image_path:** string
-
-    path to png file containing the chart image
-
-* **name:** string
-
-    name of the chart being logged
-
-### iteration.log_chart
-
-Function loggs an interactive chart that is created using the MLOPS webapp
-
-**Arguments:**
-
-* **chart_name:** string
-
-    name of the chart being logged
-
-* **chart_type:** string
-
-    One of the chart types available in MLOPS webapp: line, scatter, bar, pie, boxplot
-
-* **x_data:** nested list of floats
-
-    Nested list conatining the data for the x axis
-
-* **y_data:** nested list of floats
-
-    Nested list conatining the data for the y axis
-
-* **y_data_names:** list of strings
-
-    List of names used in plots containing multiple y axis data lists
-
-* **x_label:** string
-
-    Label for the x axis
-
-* **y_label:** string
-
-    Label for the y axis
-
-* **x_min:** float
-
-    Minimum value of the x axis
-
-* **x_max:** float
-
-    Maximum value of the x axis
-
-* **y_min:** float
-
-    Minimum value of the y axis
-
-* **y_max:** float
-
-    Minimum value of the y axis
-
-* **comparable:** bool
-
-    Determines whether chart can be used in iteration comparasing
-
-### iteration.end_iteration
+#### iteration.end_iteration
 
 Function ends the iteration and sends the logged data to the MLOps App
 
@@ -300,11 +238,100 @@ Function ends the iteration and sends the logged data to the MLOps App
 
     JSON data of created iteration
 
-## Settings
+## MLOps Monitoring Module
+
+Monitoring module provides the user with an interface to use the MLOps app to monitor running machine learning model performance and store model data within the mlops app. It's the second big part of the MLOps app designed to be used when the training process has been finished and an ml model is ready to be used to make predictions with real data.
+
+### Monitored Models
+
+Monitored models are mlops app objects that all of the monitoring module is based around. They represent a trained ml model that is ready to be used to make predictions. MLOps library provides the user with functionality to create models, download ml model information from the app and to make predictions using Pandas dataframes and model registered in the MLOps app
+
+#### mlops.monitoring.create_model
+
+Function creates monitored model within MLOps app
+
+**Arguments:**
+
+* **model_name:** string
+
+    Unique name of the created name
+
+* **model_description:** string, _optional_
+
+    Description of monitored model
+
+* **iteration_dict:** dictionary, _optional_
+
+    Dictionary containing valid iteration data with a path to model. It is recommended to use the result of the iteration.end_iteration method
+
+**Returns:**
+
+* **monitored_model:** string
+
+    Json data of monitored model
+
+#### mlops.monitoring.get_model_by_name
+
+Function for retrieving mlops monitored model from database
+
+**Arguments:**
+
+* **model_name:** string
+
+    Unique name of the monitored model to be retrieved
+
+**Returns:**
+
+* **monitored_model:** dictionary
+
+    Json data of monitored model
+
+#### mlops.monitoring.set_active_model
+
+Function for setting active model from monitored models
+
+**Arguments:**
+
+* **model_name:** string
+
+    Name of monitored model, that will be set as active
+
+**Returns:**
+
+* **result:** string
+
+    Information about new active model setup
+
+#### mlops.monitoring.send_prediction
+
+Function to invoke a prediction from monitored model. Function accepts a Pandas dataframe, where every record is
+taken as a separate prediction.
+
+**Arguments:**
+
+* **model_name:** string
+
+    Name of monitored model that will be used in prediction
+
+* **data:** Pandas Dataframe
+
+    Pandas Dataframe containing data for prediction. Each row of data in the dataframe is used for a separate prediction
+
+* **send_email:** bool,  _optional_
+
+    If true email will be sent to email address specified in library settings. False by default.
+
+**Returns:**
+
+* **prediction:** list of dictionaries
+
+    List of dictionaries containing results for each executed prediction
+
+### MLOps Tracking Settings
 
 Tracking module contains local settings that can specify active project and experiment
 
-### mlops.tracking.set_active_project
+#### mlops.tracking.set_active_project
 
 Function sets the active project to given project id of an existing MLOps project
 
@@ -320,7 +347,7 @@ Function sets the active project to given project id of an existing MLOps projec
 
     Message informing about the new active project
 
-### mlops.tracking.set_active_experiment
+#### mlops.tracking.set_active_experiment
 
 Function sets the active experiment to given experiment id of an existing MLOps experiment
 
